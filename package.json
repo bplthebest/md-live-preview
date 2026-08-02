@@ -6,6 +6,13 @@
   "publisher": "biswa-lenka",
   "author": "Biswa Lenka <biswa.prakash@outlook.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bplthebest/md-live-preview.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bplthebest/md-live-preview/issues"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
