@@ -1,0 +1,93 @@
+{
+  "name": "md-live-preview",
+  "displayName": "Markdown Live Preview",
+  "description": "Real-time GitHub-Flavored Markdown preview with synchronized scrolling, live updates, and native theme support. Secure by default (strict CSP, no raw HTML).",
+  "version": "0.1.0",
+  "publisher": "biswa-lenka",
+  "author": "Biswa Lenka <biswa.prakash@outlook.com>",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "markdown",
+    "preview",
+    "live",
+    "gfm",
+    "scroll sync"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.openMarkdownPreview",
+        "title": "Markdown Live Preview: Open Preview",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "extension.openMarkdownPreviewToSide",
+        "title": "Markdown Live Preview: Open Preview to the Side",
+        "icon": "$(split-horizontal)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "extension.openMarkdownPreviewToSide",
+          "when": "resourceLangId == markdown",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "extension.openMarkdownPreview",
+          "when": "resourceLangId == markdown"
+        },
+        {
+          "command": "extension.openMarkdownPreviewToSide",
+          "when": "resourceLangId == markdown"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Markdown Live Preview",
+      "properties": {
+        "mdLivePreview.scrollSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Synchronize scrolling between the editor and the preview."
+        },
+        "mdLivePreview.debounceMs": {
+          "type": "number",
+          "default": 150,
+          "minimum": 0,
+          "maximum": 2000,
+          "description": "Delay (ms) before the preview re-renders after an edit."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node test/run-tests.js",
+    "package": "npx --yes @vscode/vsce package"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.0",
+    "markdown-it-task-lists": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.1",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
